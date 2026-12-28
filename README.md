@@ -10,9 +10,9 @@ Everything runs locally with open-source models. No paid API is used and no docu
 |---|---|
 | Extraction | 0.2% to 2.0% character error on four documents, 34% on the letter in joined handwriting |
 | Tables | 49 of 52 table cells read correctly |
-| Retrieval | MRR 0.909, MAP 0.917; every expected chunk is found |
+| Retrieval | MRR 0.909, MAP 0.917 (averages over the questions); every expected chunk is found |
 | Answers | 6 of 11 correct; the 5 others all concern facts misread by the OCR |
-| LLM as a judge | Faithfulness 0.700, response relevancy 0.912 |
+| LLM as a judge | Average faithfulness 0.700 (7 of 11 answers score 1.00), average response relevancy 0.912 |
 
 ## Contents
 
