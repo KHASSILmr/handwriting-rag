@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riverbend garden records</title>
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --panel: #ffffff;
+    --ink: #1f2420;
+    --muted: #6b716c;
+    --line: #e2e0d8;
+    --accent: #2f6b4f;
+    --accent-soft: #e6f0ea;
+    --warn-soft: #fbf3e2;
+    --warn: #8a5a12;
+    --error-soft: #fbe9e7;
+    --error: #a3352a;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 16px;
+  }
+  .thread { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+  .empty { text-align: center; color: var(--muted); margin-top: 8vh; }
+  .empty h2 { color: var(--ink); font-size: 19px; font-weight: 600; margin: 0 0 6px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .examples button {
+    font: inherit; font-size: 13.5px;
+    background: var(--panel); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px; cursor: pointer;
+  }
+  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .msg { display: flex; }
+  .msg.user { justify-content: flex-end; }
+  .bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .user .bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .bot .bubble {
+    background: var(--panel); border: 1px solid var(--line);
+    border-bottom-left-radius: 4px; width: 85%;
+  }
+  .bot.refusal .bubble { background: var(--warn-soft); border-color: #eedcb5; }
+  .bot.error .bubble { background: var(--error-soft); border-color: #f0c8c2; color: var(--error); }
+
+  .cite {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 4px; padding: 0 5px; margin: 0 1px;
+    vertical-align: 1px; cursor: pointer;
+  }
+
+  .sources { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; white-space: normal; }
+  .sources-title { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 6px; }
+  .no-sources { font-size: 13px; color: var(--warn); white-space: normal; margin-top: 8px; }
+  details.source {
+    border: 1px solid var(--line); border-radius: 8px;
+    margin-top: 6px; background: #fbfbf9;
+  }
+  details.source.flash { outline: 2px solid var(--accent); }
+  details.source summary {
+    cursor: pointer; padding: 7px 10px; font-size: 13.5px;
+    display: flex; gap: 8px; align-items: baseline; list-style: none;
+  }
+  details.source summary::-webkit-details-marker { display: none; }
+  details.source summary::before { content: "▸"; color: var(--muted); font-size: 11px; }
+  details.source[open] summary::before { content: "▾"; }
+  .src-num { font-weight: 600; color: var(--accent); }
+  .src-doc { font-weight: 500; }
+  .src-page { color: var(--muted); }
+  .src-dist { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  details.source pre {
+    margin: 0; padding: 8px 12px 10px;
+    border-top: 1px solid var(--line);
+    font: 12.5px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    white-space: pre; overflow-x: auto;
+  }
+
+  .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite ease-in-out; }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  footer { border-top: 1px solid var(--line); background: var(--panel); padding: 12px 16px; }
+  form { max-width: 760px; margin: 0 auto; display: flex; gap: 8px; }
+  textarea {
+    flex: 1; resize: none;
+    font: inherit; color: inherit;
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; min-height: 44px; max-height: 160px;
+    background: var(--bg);
+  }
+  textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+  button.send {
+    font: inherit; font-weight: 600;
+    background: var(--accent); color: #fff;
+    border: 0; border-radius: 10px; padding: 0 18px; cursor: pointer;
+  }
+  button.send:disabled { opacity: .5; cursor: default; }
+  .hint { max-width: 760px; margin: 6px auto 0; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Riverbend Community Garden: records chat</h1>
+  <p>Answers come only from the 5 scanned handwritten documents. Every answer lists the document and page it used.</p>
+</header>
+
+<main id="scroll">
+  <div class="thread" id="thread">
+    <div class="empty" id="empty">
+      <h2>Ask about the garden records</h2>
+      <div>Meeting minutes, soil lab notes, tool maintenance log, volunteer letter, harvest report.</div>
+      <div class="examples">
+        <button type="button">What is the pH of bed B?</button>
+        <button type="button">What did the committee decide?</button>
+        <button type="button">Which tools were repaired, and for how much?</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <form id="form">
+    <textarea id="input" rows="1" placeholder="Ask a question…" autofocus></textarea>
+    <button class="send" id="send" type="submit">Send</button>
+  </form>
+  <div class="hint">Enter to send · Shift+Enter for a new line · Runs locally with Ollama</div>
+</footer>
+
+<script>
+  const thread = document.getElementById("thread");
+  const scroller = document.getElementById("scroll");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const send = document.getElementById("send");
+  const empty = document.getElementById("empty");
+  let messageId = 0;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function scrollDown() { scroller.scrollTop = scroller.scrollHeight; }
+
+  function addMessage(role, extraClass) {
+    if (empty) empty.remove();
+    const row = el("div", `msg ${role}${extraClass ? " " + extraClass : ""}`);
+    const bubble = el("div", "bubble");
+    row.appendChild(bubble);
+    thread.appendChild(row);
+    scrollDown();
+    return { row, bubble };
+  }
+
+  // Put the answer text in the bubble, turning "[Source 2]" into a clickable chip
+  // that opens the matching passage below. Text is inserted with textContent only.
+  function renderAnswer(bubble, answer, prefix) {
+    const pattern = /\[(Source\s+\d+(?:\s*,\s*(?:Source\s+)?\d+)*)\]/gi;
+    let last = 0;
+    for (const match of answer.matchAll(pattern)) {
+      bubble.appendChild(document.createTextNode(answer.slice(last, match.index)));
+      for (const n of match[1].match(/\d+/g)) {
+        const chip = el("span", "cite", n);
+        chip.title = `Source ${n}`;
+        chip.addEventListener("click", () => {
+          const target = document.getElementById(`${prefix}-src-${n}`);
+          if (!target) return;
+          target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          target.classList.add("flash");
+          setTimeout(() => target.classList.remove("flash"), 900);
+        });
+        bubble.appendChild(chip);
+      }
+      last = match.index + match[0].length;
+    }
+    bubble.appendChild(document.createTextNode(answer.slice(last)));
+  }
+
+  function renderSources(bubble, sources, prefix) {
+    if (!sources.length) {
+      bubble.appendChild(el("div", "no-sources", "No source: this is not in the documents."));
+      return;
+    }
+    const box = el("div", "sources");
+    box.appendChild(el("div", "sources-title", "Sources"));
+    for (const src of sources) {
+      const item = el("details", "source");
+      item.id = `${prefix}-src-${src.number}`;
+      const summary = el("summary");
+      summary.appendChild(el("span", "src-num", `Source ${src.number}`));
+      summary.appendChild(el("span", "src-doc", src.document));
+      summary.appendChild(el("span", "src-page", src.page != null ? `page ${src.page}` : ""));
+      const dist = el("span", "src-dist", `distance ${src.distance.toFixed(3)}`);
+      dist.title = "Vector distance to the question: lower is closer";
+      summary.appendChild(dist);
+      item.appendChild(summary);
+      item.appendChild(el("pre", "", src.text));
+      box.appendChild(item);
+    }
+    bubble.appendChild(box);
+  }
+
+  async function ask(question) {
+    const user = addMessage("user");
+    user.bubble.textContent = question;
+
+    const bot = addMessage("bot");
+    bot.bubble.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
+    send.disabled = true;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : `Server error (${response.status}).`;
+        throw new Error(detail);
+      }
+      const prefix = `m${++messageId}`;
+      bot.bubble.textContent = "";
+      if (!data.sources.length) bot.row.classList.add("refusal");
+      renderAnswer(bot.bubble, data.answer, prefix);
+      renderSources(bot.bubble, data.sources, prefix);
+    } catch (error) {
+      bot.row.classList.add("error");
+      bot.bubble.textContent = error.message || "Something went wrong.";
+    } finally {
+      send.disabled = false;
+      input.focus();
+      scrollDown();
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || send.disabled) return;
+    input.value = "";
+    input.style.height = "";
+    ask(question);
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = `${input.scrollHeight}px`;
+  });
+
+  document.querySelectorAll(".examples button").forEach((button) => {
+    button.addEventListener("click", () => ask(button.textContent));
+  });
+</script>
+</body>
+</html>

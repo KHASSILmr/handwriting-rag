@@ -1,0 +1,101 @@
+[
+  {
+    "id": 1,
+    "question": "How much will the new solar pump cost, and who will order it?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "The new solar pump costs $480 and Tom (Reed) will order it.",
+    "expected_keywords": [["480"], ["Tom"]],
+    "sources": ["chunk-0"]
+  },
+  {
+    "id": 2,
+    "question": "What time does the garden close from 1 April?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "The garden closes at 7 pm.",
+    "expected_keywords": [["7 pm", "7pm", "7 p.m.", "7:00 pm", "19:00"]],
+    "sources": ["chunk-0"]
+  },
+  {
+    "id": 3,
+    "question": "How many families are on the waiting list for a plot?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "There are 11 families on the waiting list.",
+    "expected_keywords": [["11", "eleven"]],
+    "sources": ["chunk-0"]
+  },
+  {
+    "id": 4,
+    "question": "When and where is the next committee meeting?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "The next meeting is on 11 April at 10 am in the greenhouse.",
+    "expected_keywords": [["11 April", "April 11"], ["10 am", "10am", "10 a.m.", "10:00"], ["greenhouse"]],
+    "sources": ["chunk-1"]
+  },
+  {
+    "id": 5,
+    "question": "What is the pH of bed C?",
+    "type": "table",
+    "answerable": true,
+    "expected_answer": "The pH of bed C is 6.8.",
+    "expected_keywords": [["6.8"]],
+    "sources": ["chunk-2"]
+  },
+  {
+    "id": 6,
+    "question": "Which bed is too acidic, and what should be added to it?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "Bed B is too acidic. Add 2 kg of garden lime (and test again after six weeks).",
+    "expected_keywords": [["bed B"], ["2 kg", "2kg"], ["lime"]],
+    "sources": ["chunk-2"]
+  },
+  {
+    "id": 7,
+    "question": "How much did the seal repair on the water pump cost?",
+    "type": "table",
+    "answerable": true,
+    "expected_answer": "The seal repair on 8 February cost $65.",
+    "expected_keywords": [["65"]],
+    "sources": ["chunk-4"]
+  },
+  {
+    "id": 8,
+    "question": "Who has the spare key to the shed?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "Helen Carter has the spare shed key.",
+    "expected_keywords": [["Helen Carter", "Helen"]],
+    "sources": ["chunk-5"]
+  },
+  {
+    "id": 9,
+    "question": "On which dates will the volunteer Emma Wilson be away?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "Emma Wilson will be away from 4 May to 18 May.",
+    "expected_keywords": [["4 May", "May 4", "4 to 18 May", "4-18 May", "4–18 May"], ["18 May", "May 18", "May 4-18", "May 4–18", "May 4 to 18"]],
+    "sources": ["chunk-6"]
+  },
+  {
+    "id": 10,
+    "question": "What was the total weight of the summer 2026 harvest?",
+    "type": "text",
+    "answerable": true,
+    "expected_answer": "The total harvest was 180 kg.",
+    "expected_keywords": [["180"]],
+    "sources": ["chunk-7"]
+  },
+  {
+    "id": 11,
+    "question": "Which crop was grown in the bed with the lowest pH, and how many kilograms were harvested?",
+    "type": "multi_document",
+    "answerable": true,
+    "expected_answer": "Bed B has the lowest pH (5.2). It grew lettuce, with a harvest of 17 kg.",
+    "expected_keywords": [["lettuce"], ["17"]],
+    "sources": ["chunk-2", "chunk-7"]
+  }
+]

@@ -1,0 +1,17 @@
+=== Page 1 ===
+Tool maintenance log 2026
+Kept by Tom Reed
+
+Date      Tool             Work done       Cost
+5 Jan     lawn mower       New blade       $42
+19 Jan    Hedge trimmer    Oil change      $12
+8 Feb     Water pump       Seal repair     $65
+23 Feb    Water pump       Motor failed    $0
+2 Mar     Wheelbarrow      New tyre        $18
+
+Notes
+The water pump cannot be repaired again.
+Do not use the hedge trimmer without gloves.
+Next mower service is due on 5 July.
+The spare shed key is with Helen Carter.
+Repair chop: Miller and Sons, open until 5 pm.
