@@ -289,7 +289,9 @@ The chatbot answered the 11 questions with its current settings. Each answer was
 | **Faithfulness** | **0.700** | Share of the statements in the answer that the retrieved chunks support |
 | **Response relevancy** | **0.912** | The judge writes questions that the answer would fit; the score is their similarity to the real question |
 
-All 11 answers received both scores. Results for each question, from the same run:
+Both metrics are calculated separately for each question; the scores above are the averages over the 11 questions. An average of 0.700 therefore does not mean that every answer is 70% faithful: seven answers score 1.00 and three score close to 0.
+
+Scores for each question, from the same run:
 
 | # | Question topic | Correct | Faithfulness | Relevancy | Comment |
 |---|---|---|---|---|---|
